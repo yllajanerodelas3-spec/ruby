@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Animal Are You?</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe1ec, #e6ddff, #d9f2ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #59485e;
+}
+
+.game {
+    background: rgba(255,255,255,0.95);
+    width: 100%;
+    max-width: 550px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(100,70,120,0.15);
+}
+
+h1 {
+    color: #bd78a8;
+    margin-bottom: 15px;
+    font-size: 29px;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.animal-icons {
+    font-size: 45px;
+    margin: 20px 0;
+    letter-spacing: 8px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 15px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+.start-btn, .restart-btn {
+    background: #e9a8cc;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.progress-container {
+    background: #f1e6f0;
+    height: 12px;
+    border-radius: 20px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress {
+    background: #d98dbb;
+    width: 0%;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.question-number {
+    color: #c07ca5;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+    line-height: 1.4;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-btn {
+    background: #f8edf5;
+    color: #654d65;
+    border: 2px solid transparent;
+    width: 100%;
+    text-align: left;
+}
+
+.answer-btn:hover {
+    background: #f3d9eb;
+    border-color: #dc9bc2;
+}
+
+.result-icon {
+    font-size: 90px;
+    margin: 20px;
+}
+
+.result-title {
+    color: #c17ba6;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.result-description {
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #ad9aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcome">
+
+        <h1>What Animal Are You?</h1>
+
+        <p class="subtitle">
+            Discover your personality through a fun little quiz!
+        </p>
+
+        <div class="animal-icons">
+            🐱 🐶 🐰 🐦
+        </div>
+
+        <p>
+            Answer 7 questions and discover
+            which animal matches your personality.
+        </p>
+
+        <button class="start-btn" onclick="startGame()">
+            START QUIZ ✨
+        </button>
+
+    </div>
+
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz" class="hidden">
+
+        <h1>Personality Test</h1>
+
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <p class="question-number" id="questionNumber"></p>
+
+        <div class="question" id="question"></div>
+
+        <div class="answers" id="answers"></div>
+
+    </div>
+
+
+    <!-- RESULT SCREEN -->
+    <div id="result" class="hidden">
+
+        <h1>Your Animal Personality!</h1>
+
+        <div class="result-icon" id="resultIcon"></div>
+
+        <h2 class="result-title" id="resultTitle"></h2>
+
+        <p class="result-description" id="resultDescription"></p>
+
+        <button class="restart-btn" onclick="startGame()">
+            PLAY AGAIN ↻
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made with ♡ | Personality Quiz Game
+    </div>
+
+</div>
+
+
+<script>
+
+// ANIMAL SCORE SYSTEM
+
+let scores = {
+    cat: 0,
+    dog: 0,
+    rabbit: 0,
+    bird: 0
+};
+
+let currentQuestion = 0;
+
+
+// QUESTIONS
+
+const questions = [
+
+{
+    question: "1. What do you usually do during your free time?",
+    answers: [
+        {text: "🏠 Stay home and relax", animal: "cat"},
+        {text: "🎉 Hang out with friends", animal: "dog"},
+        {text: "📖 Read or enjoy peaceful activities", animal: "rabbit"},
+        {text: "🌍 Explore new things", animal: "bird"}
+    ]
+},
+
+{
+    question: "2. Choose your favorite activity.",
+    answers: [
+        {text: "😴 Sleeping and relaxing", animal: "cat"},
+        {text: "⚽ Playing games", animal: "dog"},
+        {text: "🌷 Gardening", animal: "rabbit"},
+        {text: "✈️ Traveling", animal: "bird"}
+    ]
+},
+
+{
+    question: "3. How do you act in a group?",
+    answers: [
+        {text: "🤫 Quiet and observant", animal: "cat"},
+        {text: "💬 Talkative and friendly", animal: "dog"},
+        {text: "💗 Supportive and understanding", animal: "rabbit"},
+        {text: "🔎 Curious and adventurous", animal: "bird"}
+    ]
+},
+
+{
+    question: "4. Choose your dream place.",
+    answers: [
+        {text: "🛏️ A cozy room", animal: "cat"},
+        {text: "🌳 A beautiful park", animal: "dog"},
+        {text: "🌻 A peaceful garden",animal: "rabbit"},
+        {text: "⛰️ A beautiful mountain", animal: "bird"}
+    ]
+},
+
+{
+    question: "5. What is your greatest strength?",
+    answers: [
+        {text: "✨ Independence", animal: "cat"},
+        {text: "🤝 Loyalty", animal: "dog"},
+        {text: "💞 Kindness", animal: "rabbit"},
+        {text: "🎨 Creativity", animal: "bird"}
+    ]
+},
+
+{
+    question: "6. Which word describes you best?",
+    answers: [
+        {text: "🌙 Mysterious", animal: "cat"},
+        {text: "☀️ Outgoing", animal: "dog"},
+        {text: "🌸 Gentle", animal: "rabbit"},
+        {text: "🦋 Adventurous", animal: "bird"}
+    ]
+},
+
+{
+    question: "7. Choose your perfect day.",
+    answers: [
+        {text: "🛋️ Relaxing alone", animal: "cat"},
+        {text: "🎈 Having fun with friends", animal: "dog"},
+        {text: "🌷 Enjoying a peaceful day", animal: "rabbit"},
+        {text: "🌎 Exploring somewhere new", animal: "bird"}
+    ]
+}
+
+];
+
+
+// START GAME
+
+function startGame() {
+
+    scores = {
+        cat: 0,
+        dog: 0,
+        rabbit: 0,
+        bird: 0
+    };
+
+    currentQuestion = 0;
+
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    showQuestion();
+
+}
+
+
+// DISPLAY QUESTIONS
+
+function showQuestion() {
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").innerText =
+        "QUESTION " + (currentQuestion + 1) + " OF 7";
+
+    document.getElementById("question").innerText =
+        q.question;
+
+    document.getElementById("progress").style.width =
+        ((currentQuestion) / questions.length * 100) + "%";
+
+    let answersDiv = document.getElementById("answers");
+
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach(answer => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer-btn";
+
+        button.innerText = answer.text;
+
+        button.onclick = function() {
+
+            selectAnswer(answer.animal);
+
+        };
+
+        answersDiv.appendChild(button);
+
+    });
+
+}
+
+
+// SELECT ANSWER
+
+function selectAnswer(animal) {
+
+    scores[animal]++;
+
+    currentQuestion++;
+
+    if(currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+
+// CALCULATE RESULT
+
+function showResult() {
+
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("progress").style.width = "100%";
+
+    let highest = Math.max(
+        scores.cat,
+        scores.dog,
+        scores.rabbit,
+        scores.bird
+    );
+
+    let winners = Object.keys(scores).filter(
+        animal => scores[animal] === highest
+    );
+
+    let descriptions = {
+
+        cat: {
+            icon: "🐱",
+            title: "YOU ARE A CAT!",
+            description:
+            "You are independent, observant, and mysterious. You appreciate peaceful moments and having your own space. You have a thoughtful personality and enjoy doing things your own way."
+        },
+
+        dog: {
+            icon: "🐶",
+            title: "YOU ARE A DOG!",
+            description:
+            "You are friendly, loyal, and energetic! You enjoy spending time with people and making others happy. Your cheerful personality makes every moment more fun."
+        },
+
+        rabbit: {
+            icon: "🐰",
+            title: "YOU ARE A RABBIT!",
+            description:
+            "You are gentle, thoughtful, and kind. You appreciate peaceful surroundings and meaningful friendships. Your caring personality makes you a wonderful companion."
+        },
+
+        bird: {
+            icon: "🐦",
+            title: "YOU ARE A BIRD!",
+            description:
+            "You are curious, creative, and adventurous! You love discovering new things and exploring possibilities. You have a free-spirited personality and an imaginative mind."
+        }
+
+    };
+
+    // RANDOMLY SELECT ONE IF THERE IS A TIE
+
+    let winner = winners[
+        Math.floor(Math.random() * winners.length)
+    ];
+
+    let result = descriptions[winner];
+
+    document.getElementById("resultIcon").innerText =
+        result.icon;
+
+    document.getElementById("resultTitle").innerText =
+        result.title;
+
+    document.getElementById("resultDescription").innerText =
+        result.description;
+
+}
+
+</script>
+
+</body>
+</html>
